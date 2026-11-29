@@ -1,0 +1,47 @@
+H3 word-length analysis - editdist
+  miscorrection (misspelled tokens): short 0.562 (n=176) vs long 0.145 (n=220); diff +0.417 [+0.337, +0.494], OR 7.45 [4.63, 11.99], chi2 p=1.872e-18
+  wrong change (changed tokens): short 0.025 (n=79) vs long 0.051 (n=198); diff -0.025 [-0.068, +0.027], OR 0.58 [0.14, 2.36], fisher p=0.5187
+  damage (already-correct tokens): short 0.006 (n=308) vs long 0.015 (n=204); diff -0.008 [-0.027, +0.009], OR 0.47 [0.09, 2.40], fisher p=0.3918
+  trend (misspelled tokens): rho=-0.519 (p=1.042e-28, n=396)
+
+H3 word-length analysis - full
+  miscorrection (misspelled tokens): short 0.562 (n=176) vs long 0.132 (n=220); diff +0.431 [+0.352, +0.507], OR 8.33 [5.11, 13.58], chi2 p=8.594e-20
+  wrong change (changed tokens): short 0.025 (n=79) vs long 0.050 (n=201); diff -0.024 [-0.066, +0.026], OR 0.59 [0.14, 2.40], fisher p=0.5192
+  damage (already-correct tokens): short 0.006 (n=308) vs long 0.015 (n=204); diff -0.008 [-0.028, +0.010], OR 0.47 [0.09, 2.40], fisher p=0.3918
+  trend (misspelled tokens): rho=-0.533 (p=2.121e-30, n=396)
+
+H3 word-length analysis - ft1.5b_s1_sentence
+  miscorrection (misspelled tokens): short 0.636 (n=176) vs long 0.459 (n=220); diff +0.177 [+0.081, +0.273], OR 2.05 [1.37, 3.08], chi2 p=0.0004382
+  wrong change (changed tokens): short 0.179 (n=78) vs long 0.367 (n=188); diff -0.188 [-0.287, -0.082], OR 0.39 [0.20, 0.73], chi2 p=0.002654
+  damage (already-correct tokens): short 0.032 (n=308) vs long 0.093 (n=204); diff -0.061 [-0.108, -0.017], OR 0.33 [0.15, 0.72], chi2 p=0.003643
+  trend (misspelled tokens): rho=-0.225 (p=5.952e-06, n=396)
+
+H3 word-length analysis - ft1.5b_s1_word
+  miscorrection (misspelled tokens): short 0.619 (n=176) vs long 0.459 (n=220); diff +0.160 [+0.063, +0.247], OR 1.91 [1.28, 2.86], chi2 p=0.001501
+  wrong change (changed tokens): short 0.330 (n=100) vs long 0.457 (n=219); diff -0.127 [-0.231, -0.026], OR 0.59 [0.36, 0.97], chi2 p=0.03335
+  damage (already-correct tokens): short 0.071 (n=308) vs long 0.176 (n=204); diff -0.105 [-0.169, -0.047], OR 0.36 [0.21, 0.63], chi2 p=0.0002411
+  trend (misspelled tokens): rho=-0.205 (p=3.998e-05, n=396)
+
+H3 word-length analysis - hyb+ft1.5b_s1
+  miscorrection (misspelled tokens): short 0.540 (n=176) vs long 0.114 (n=220); diff +0.426 [+0.349, +0.506], OR 8.98 [5.41, 14.92], chi2 p=4.777e-20
+  wrong change (changed tokens): short 0.110 (n=91) vs long 0.097 (n=216); diff +0.013 [-0.058, +0.087], OR 1.17 [0.54, 2.56], chi2 p=0.7366
+  damage (already-correct tokens): short 0.032 (n=308) vs long 0.049 (n=204); diff -0.017 [-0.053, +0.017], OR 0.65 [0.27, 1.56], chi2 p=0.3439
+  trend (misspelled tokens): rho=-0.546 (p=3.781e-32, n=396)
+
+H3 word-length analysis - ft1.5b_s2_sentence
+  miscorrection (misspelled tokens): short 0.653 (n=176) vs long 0.495 (n=220); diff +0.158 [+0.067, +0.245], OR 1.91 [1.27, 2.87], chi2 p=0.001627
+  wrong change (changed tokens): short 0.237 (n=80) vs long 0.362 (n=174); diff -0.125 [-0.237, -0.023], OR 0.56 [0.31, 1.01], chi2 p=0.04857
+  damage (already-correct tokens): short 0.029 (n=308) vs long 0.074 (n=204); diff -0.044 [-0.091, -0.002], OR 0.39 [0.17, 0.89], chi2 p=0.02022
+  trend (misspelled tokens): rho=-0.213 (p=1.892e-05, n=396)
+
+H3 word-length analysis - ft1.5b_s2_word
+  miscorrection (misspelled tokens): short 0.619 (n=176) vs long 0.427 (n=220); diff +0.192 [+0.095, +0.290], OR 2.17 [1.45, 3.25], chi2 p=0.0001452
+  wrong change (changed tokens): short 0.295 (n=95) vs long 0.397 (n=209); diff -0.102 [-0.211, +0.007], OR 0.64 [0.38, 1.07], chi2 p=0.08567
+  damage (already-correct tokens): short 0.062 (n=308) vs long 0.162 (n=204); diff -0.100 [-0.166, -0.040], OR 0.34 [0.19, 0.62], chi2 p=0.0002425
+  trend (misspelled tokens): rho=-0.267 (p=6.677e-08, n=396)
+
+H3 word-length analysis - hyb+ft1.5b_s2
+  miscorrection (misspelled tokens): short 0.545 (n=176) vs long 0.118 (n=220); diff +0.427 [+0.347, +0.506], OR 8.80 [5.32, 14.54], chi2 p=5.645e-20
+  wrong change (changed tokens): short 0.091 (n=88) vs long 0.081 (n=211); diff +0.010 [-0.059, +0.081], OR 1.17 [0.50, 2.77], chi2 p=0.7685
+  damage (already-correct tokens): short 0.026 (n=308) vs long 0.029 (n=204); diff -0.003 [-0.036, +0.026], OR 0.86 [0.31, 2.44], chi2 p=0.8154
+  trend (misspelled tokens): rho=-0.542 (p=1.427e-31, n=396)

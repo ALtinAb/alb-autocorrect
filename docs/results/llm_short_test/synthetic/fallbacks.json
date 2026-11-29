@@ -1,0 +1,17 @@
+{
+  "n_sentences": 1500,
+  "llm_outputs_rejected_or_unchanged": {
+    "ft1.5b_sentence": 39,
+    "ft1.5b_word": 5,
+    "ft1.5b_sw_sentence": 38,
+    "ft1.5b_sw_word": 5,
+    "ft3b_sw_sentence": 11,
+    "ft3b_sw_word": 3,
+    "ft3b_sentence": 19,
+    "ft3b_word": 3,
+    "ft7b_sw_sentence": 17,
+    "ft7b_sw_word": 3,
+    "ft7b_sentence": 7,
+    "ft7b_word": 3
+  }
+}

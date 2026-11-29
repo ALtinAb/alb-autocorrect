@@ -1,0 +1,104 @@
+1. OUTCOME MIX (tokens)
+system              ok   fixed  missed  miscorr  damaged  precision  dmg%corr  fix%err  wrong=dmg%
+ft1.5b_sentence   24595     910     573      517      814      0.406     3.20%    45.5%       61.2%
+ft3b_sentence    25054     968     643      389      355      0.565     1.40%    48.4%       47.7%
+ft7b_sentence    25080    1094     544      362      329      0.613     1.29%    54.7%       47.6%
+ft7b_word        24691    1125     405      470      718      0.486     2.83%    56.2%       60.4%
+full+ft7b        24843    1567     231      202      566      0.671     2.23%    78.3%       73.7%
+hyb+ft7b         24995    1541     343      116      414      0.744     1.63%    77.0%       78.1%
+editdist         25019    1143     818       39      390      0.727     1.53%    57.1%       90.9%
+full             25084    1231     720       49      325      0.767     1.28%    61.6%       86.9%
+
+2. ft1.5b_sentence: KIND OF MISTAKE
+  damaged (814): one-letter difference 41%; diacritic placement only 31%; two-letter difference 18%; unrelated word 7%; added an ending / lengthened 2%; cut an ending / shortened 1%
+  miscorrected (517): two-letter difference 39%; one-letter difference 36%; unrelated word 20%; diacritic placement only 3%; added an ending / lengthened 2%; cut an ending / shortened 1%
+  by word rarity: {'frequent': {'n_tokens': 21101, 'damage_rate': 0.022, 'n_errors': 1621, 'error_fix_rate': 0.511}, 'rare (<200)': {'n_tokens': 2113, 'damage_rate': 0.097, 'n_errors': 219, 'error_fix_rate': 0.242}, 'not in lexicon': {'n_tokens': 4195, 'damage_rate': 0.053, 'n_errors': 160, 'error_fix_rate': 0.181}}
+  by capitalisation: {'capitalised': {'n_tokens': 4457, 'damage_rate': 0.043}, 'lower-case': {'n_tokens': 22952, 'damage_rate': 0.03}}
+  error-free sentences: {'n_clean_sentences': 459, 'left_intact': 0.6013071895424836}
+
+2. ft3b_sentence: KIND OF MISTAKE
+  damaged (355): one-letter difference 43%; diacritic placement only 43%; two-letter difference 10%; unrelated word 3%; added an ending / lengthened 1%; cut an ending / shortened 0%
+  miscorrected (389): two-letter difference 40%; one-letter difference 38%; unrelated word 14%; diacritic placement only 5%; added an ending / lengthened 2%; cut an ending / shortened 2%
+  by word rarity: {'frequent': {'n_tokens': 21101, 'damage_rate': 0.008, 'n_errors': 1621, 'error_fix_rate': 0.542}, 'rare (<200)': {'n_tokens': 2113, 'damage_rate': 0.047, 'n_errors': 219, 'error_fix_rate': 0.265}, 'not in lexicon': {'n_tokens': 4195, 'damage_rate': 0.028, 'n_errors': 160, 'error_fix_rate': 0.2}}
+  by capitalisation: {'capitalised': {'n_tokens': 4457, 'damage_rate': 0.015}, 'lower-case': {'n_tokens': 22952, 'damage_rate': 0.014}}
+  error-free sentences: {'n_clean_sentences': 459, 'left_intact': 0.8169934640522876}
+
+2. ft7b_sentence: KIND OF MISTAKE
+  damaged (329): one-letter difference 48%; diacritic placement only 34%; two-letter difference 12%; unrelated word 5%; added an ending / lengthened 1%; cut an ending / shortened 0%
+  miscorrected (362): one-letter difference 44%; two-letter difference 36%; unrelated word 13%; diacritic placement only 3%; added an ending / lengthened 2%; cut an ending / shortened 1%
+  by word rarity: {'frequent': {'n_tokens': 21101, 'damage_rate': 0.007, 'n_errors': 1621, 'error_fix_rate': 0.608}, 'rare (<200)': {'n_tokens': 2113, 'damage_rate': 0.039, 'n_errors': 219, 'error_fix_rate': 0.329}, 'not in lexicon': {'n_tokens': 4195, 'damage_rate': 0.031, 'n_errors': 160, 'error_fix_rate': 0.231}}
+  by capitalisation: {'capitalised': {'n_tokens': 4457, 'damage_rate': 0.022}, 'lower-case': {'n_tokens': 22952, 'damage_rate': 0.011}}
+  error-free sentences: {'n_clean_sentences': 459, 'left_intact': 0.8235294117647058}
+
+2. ft7b_word: KIND OF MISTAKE
+  damaged (718): one-letter difference 50%; diacritic placement only 32%; two-letter difference 14%; unrelated word 3%; cut an ending / shortened 1%; added an ending / lengthened 0%
+  miscorrected (470): one-letter difference 42%; two-letter difference 38%; unrelated word 14%; diacritic placement only 4%; added an ending / lengthened 1%; cut an ending / shortened 1%
+  by word rarity: {'frequent': {'n_tokens': 21101, 'damage_rate': 0.015, 'n_errors': 1621, 'error_fix_rate': 0.633}, 'rare (<200)': {'n_tokens': 2113, 'damage_rate': 0.093, 'n_errors': 219, 'error_fix_rate': 0.311}, 'not in lexicon': {'n_tokens': 4195, 'damage_rate': 0.063, 'n_errors': 160, 'error_fix_rate': 0.194}}
+  by capitalisation: {'capitalised': {'n_tokens': 4457, 'damage_rate': 0.043}, 'lower-case': {'n_tokens': 22952, 'damage_rate': 0.025}}
+  error-free sentences: {'n_clean_sentences': 459, 'left_intact': 0.6601307189542484}
+
+2. full+ft7b: KIND OF MISTAKE
+  damaged (566): one-letter difference 58%; diacritic placement only 31%; two-letter difference 8%; unrelated word 2%; cut an ending / shortened 0%; added an ending / lengthened 0%
+  miscorrected (202): two-letter difference 43%; one-letter difference 42%; unrelated word 7%; diacritic placement only 6%; added an ending / lengthened 1%; cut an ending / shortened 1%
+  by word rarity: {'frequent': {'n_tokens': 21101, 'damage_rate': 0.008, 'n_errors': 1621, 'error_fix_rate': 0.838}, 'rare (<200)': {'n_tokens': 2113, 'damage_rate': 0.046, 'n_errors': 219, 'error_fix_rate': 0.795}, 'not in lexicon': {'n_tokens': 4195, 'damage_rate': 0.081, 'n_errors': 160, 'error_fix_rate': 0.212}}
+  by capitalisation: {'capitalised': {'n_tokens': 4457, 'damage_rate': 0.046}, 'lower-case': {'n_tokens': 22952, 'damage_rate': 0.018}}
+  error-free sentences: {'n_clean_sentences': 459, 'left_intact': 0.7058823529411765}
+
+2. hyb+ft7b: KIND OF MISTAKE
+  damaged (414): one-letter difference 64%; diacritic placement only 31%; two-letter difference 5%; unrelated word 1%; added an ending / lengthened 0%
+  miscorrected (116): two-letter difference 41%; one-letter difference 39%; diacritic placement only 9%; unrelated word 9%; cut an ending / shortened 2%; added an ending / lengthened 1%
+  by word rarity: {'frequent': {'n_tokens': 21101, 'damage_rate': 0.005, 'n_errors': 1621, 'error_fix_rate': 0.842}, 'rare (<200)': {'n_tokens': 2113, 'damage_rate': 0.023, 'n_errors': 219, 'error_fix_rate': 0.804}, 'not in lexicon': {'n_tokens': 4195, 'damage_rate': 0.065, 'n_errors': 160, 'error_fix_rate': 0.0}}
+  by capitalisation: {'capitalised': {'n_tokens': 4457, 'damage_rate': 0.034}, 'lower-case': {'n_tokens': 22952, 'damage_rate': 0.013}}
+  error-free sentences: {'n_clean_sentences': 459, 'left_intact': 0.7734204793028322}
+
+2. editdist: KIND OF MISTAKE
+  damaged (390): one-letter difference 71%; diacritic placement only 29%
+  miscorrected (39): two-letter difference 49%; one-letter difference 28%; diacritic placement only 23%
+  by word rarity: {'frequent': {'n_tokens': 21101, 'damage_rate': 0.003, 'n_errors': 1621, 'error_fix_rate': 0.6}, 'rare (<200)': {'n_tokens': 2113, 'damage_rate': 0.012, 'n_errors': 219, 'error_fix_rate': 0.776}, 'not in lexicon': {'n_tokens': 4195, 'damage_rate': 0.077, 'n_errors': 160, 'error_fix_rate': 0.0}}
+  by capitalisation: {'capitalised': {'n_tokens': 4457, 'damage_rate': 0.035}, 'lower-case': {'n_tokens': 22952, 'damage_rate': 0.012}}
+  error-free sentences: {'n_clean_sentences': 459, 'left_intact': 0.7864923747276689}
+
+2. full: KIND OF MISTAKE
+  damaged (325): one-letter difference 66%; diacritic placement only 34%
+  miscorrected (49): two-letter difference 45%; one-letter difference 33%; diacritic placement only 22%
+  by word rarity: {'frequent': {'n_tokens': 21101, 'damage_rate': 0.003, 'n_errors': 1621, 'error_fix_rate': 0.656}, 'rare (<200)': {'n_tokens': 2113, 'damage_rate': 0.012, 'n_errors': 219, 'error_fix_rate': 0.767}, 'not in lexicon': {'n_tokens': 4195, 'damage_rate': 0.06, 'n_errors': 160, 'error_fix_rate': 0.0}}
+  by capitalisation: {'capitalised': {'n_tokens': 4457, 'damage_rate': 0.03}, 'lower-case': {'n_tokens': 22952, 'damage_rate': 0.01}}
+  error-free sentences: {'n_clean_sentences': 459, 'left_intact': 0.8148148148148148}
+
+3. COMPLEMENTARITY on misspelled tokens (A = system, B = rules `full`)
+  ft1.5b_sentence: {'both': 613, 'only_A': 297, 'only_B': 618, 'neither': 472}  -> oracle union fixes 76.4% of errors
+  ft3b_sentence: {'both': 650, 'only_A': 318, 'only_B': 581, 'neither': 451}  -> oracle union fixes 77.5% of errors
+  ft7b_sentence: {'both': 734, 'only_A': 360, 'only_B': 497, 'neither': 409}  -> oracle union fixes 79.5% of errors
+  ft7b_word: {'both': 768, 'only_A': 357, 'only_B': 463, 'neither': 412}  -> oracle union fixes 79.4% of errors
+  full+ft7b: {'both': 1219, 'only_A': 348, 'only_B': 12, 'neither': 421}  -> oracle union fixes 79.0% of errors
+  hyb+ft7b: {'both': 1231, 'only_A': 310, 'only_B': 0, 'neither': 459}  -> oracle union fixes 77.0% of errors
+
+4. FIX RATE BY INJECTED ERROR TYPE (share of misspelled tokens restored)
+system          substitute/key       diacritic          delete          insert       transpose
+(n errors)                 657             626             301             268             148
+ft1.5b_sentence           32.4%           66.9%           26.6%           48.5%           45.9%
+ft3b_sentence            37.6%           68.8%           31.6%           48.5%           43.9%
+ft7b_sentence            44.6%           73.3%           33.6%           60.8%           52.7%
+ft7b_word                44.1%           78.8%           35.2%           58.2%           54.1%
+full+ft7b                76.7%           93.1%           50.2%           77.6%           81.8%
+hyb+ft7b                 75.5%           90.9%           50.8%           76.1%           80.4%
+editdist                 50.8%           83.7%           23.3%           50.4%           54.1%
+full                     58.4%           83.7%           28.2%           54.5%           62.2%
+
+5. OFFLINE HYBRIDS: LLM changes accepted only if the new word is in the lexicon
+  reference `full` (rules): word_acc 0.9601  corr_precision 0.767  det_recall 0.640  corr_acc 0.616
+  ft1.5b_sentence lexicon_gate           word_acc 0.9486  corr_precision 0.679  det_recall 0.504  corr_acc 0.441
+  ft1.5b_sentence rules_then_llm_gate    word_acc 0.9610  corr_precision 0.686  det_recall 0.804  corr_acc 0.741
+  ft3b_sentence lexicon_gate           word_acc 0.9557  corr_precision 0.787  det_recall 0.520  corr_acc 0.468
+  ft3b_sentence rules_then_llm_gate    word_acc 0.9669  corr_precision 0.745  det_recall 0.805  corr_acc 0.753
+  ft7b_sentence lexicon_gate           word_acc 0.9602  corr_precision 0.806  det_recall 0.582  corr_acc 0.528
+  ft7b_sentence rules_then_llm_gate    word_acc 0.9681  corr_precision 0.744  det_recall 0.829  corr_acc 0.770
+  ft7b_word    lexicon_gate           word_acc 0.9560  corr_precision 0.718  det_recall 0.612  corr_acc 0.547
+  ft7b_word    rules_then_llm_gate    word_acc 0.9635  corr_precision 0.697  det_recall 0.836  corr_acc 0.771
+  full+ft7b    lexicon_gate           word_acc 0.9683  corr_precision 0.749  det_recall 0.823  corr_acc 0.766
+  full+ft7b    rules_then_llm_gate    word_acc 0.9681  corr_precision 0.745  det_recall 0.827  corr_acc 0.769
+  hyb+ft7b     lexicon_gate           word_acc 0.9681  corr_precision 0.744  det_recall 0.829  corr_acc 0.770
+  hyb+ft7b     rules_then_llm_gate    word_acc 0.9681  corr_precision 0.744  det_recall 0.829  corr_acc 0.770
+
+6. TEST-LEAKAGE CHECK (the rule lexicon was built from the same Wikipedia dump)
+  {'test_tokens': 27409, 'share_in_lexicon': 0.8469, 'share_in_lexicon_only_thanks_to_test_sentences': 0.0}

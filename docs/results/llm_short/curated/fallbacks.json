@@ -1,0 +1,11 @@
+{
+  "n_sentences": 112,
+  "llm_outputs_rejected_or_unchanged": {
+    "ft1.5b_sw_sentence": 4,
+    "ft1.5b_sw_word": 0,
+    "ft3b_sw_sentence": 1,
+    "ft3b_sw_word": 0,
+    "ft7b_sw_sentence": 1,
+    "ft7b_sw_word": 0
+  }
+}

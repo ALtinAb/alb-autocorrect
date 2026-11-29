@@ -1,0 +1,49 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python build / cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Large corpora (regenerate via `alb-autocorrect build-lexicon`; see corpus_txt/README.md)
+corpus_txt/wiki/*.txt
+corpus_txt/wiki/*.bz2
+corpus_txt/wiki/*.xml
+
+# Keep docs/results/ (CSVs, figures, harvested pairs are thesis artefacts),
+# but not stray PDFs from local docx renders.
+*.pdf
+
+# GPL-derived (Hunspell sq_AL) - rebuild locally, do not redistribute
+lexicons/sq_hunspell.tsv
+~$*
+
+# local model caches / fine-tuned adapters (large)
+.hf/
+models/
+
+# node (thesis generators)
+node_modules/
+package-lock.json
+package.json
+
+# another student's thesis used as a layout example (not ours to publish)
+docs/thesis/example/
+docs/notes/analysis/out/

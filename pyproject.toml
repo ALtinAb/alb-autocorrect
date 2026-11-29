@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alb-autocorrect"
+version = "0.5.0"
+description = "Offline Albanian autocorrect using edit distance, morphology rules and word-frequency ranking"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Altin Abdurahmani" }
+]
+keywords = ["albanian", "spell-check", "autocorrect", "nlp", "low-resource", "spelling-correction"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Albanian",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+  "regex>=2024.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+]
+eval = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.1",
+  "matplotlib>=3.8",
+]
+train = [
+  # LoRA fine-tuning + the LLM study (install CUDA torch from pytorch.org first)
+  "torch>=2.4",
+  "transformers>=4.45",
+  "peft>=0.12",
+  "accelerate>=0.33",
+]
+llm = [
+  # CPU build from PyPI; for GPU install a CUDA build instead (see
+  # docs/notes/llm-reranker.md) - the code auto-detects and offloads.
+  "llama-cpp-python>=0.3.0",
+  "huggingface-hub>=0.24",
+]
+
+# [project.urls]  # TODO: add once a public repository exists
+# Homepage = "https://github.com/<user>/alb-autocorrect"
+# Repository = "https://github.com/<user>/alb-autocorrect"
+
+[project.scripts]
+alb-autocorrect = "alb_autocorrect.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+alb_autocorrect = ["py.typed", "data/*.txt", "data/*.gz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

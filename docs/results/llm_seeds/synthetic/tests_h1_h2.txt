@@ -1,0 +1,105 @@
+(paired across folds; difference = treatment - baseline)
+
+=== H1 ft1.5b_s1_sentence vs none (does it help at all?) ===
+   word_accuracy: ft1.5b_s1_sentence - none = +0.0015 (95% CI [-0.0016, +0.0046]), t=0.855, p=0.4408, d=0.38 -> not significant
+   correction_accuracy: ft1.5b_s1_sentence - none = +0.4527 (95% CI [+0.4344, +0.4805]), t=33.525, p=0.0000, d=14.99 -> significant
+   correction_precision: ft1.5b_s1_sentence - none = +0.3956 (95% CI [+0.3806, +0.4117]), t=43.801, p=0.0000, d=19.59 -> significant
+   correction_f1: ft1.5b_s1_sentence - none = +0.4220 (95% CI [+0.4081, +0.4414]), t=43.818, p=0.0000, d=19.60 -> significant
+   detection_f1: ft1.5b_s1_sentence - none = +0.6625 (95% CI [+0.6436, +0.6796]), t=62.243, p=0.0000, d=27.84 -> significant
+   sentence_accuracy: ft1.5b_s1_sentence - none = -0.0033 (95% CI [-0.0207, +0.0187]), t=-0.306, p=0.7751, d=-0.14 -> not significant
+
+=== H1 ft1.5b_s1_sentence vs editdist ===
+   word_accuracy: ft1.5b_s1_sentence - editdist = -0.0262 (95% CI [-0.0276, -0.0248]), t=-32.243, p=0.0000, d=-14.42 -> significant
+   correction_accuracy: ft1.5b_s1_sentence - editdist = -0.1217 (95% CI [-0.1505, -0.0929]), t=-7.460, p=0.0017, d=-3.34 -> significant
+   correction_precision: ft1.5b_s1_sentence - editdist = -0.3334 (95% CI [-0.3466, -0.3154]), t=-36.488, p=0.0000, d=-16.32 -> significant
+   correction_f1: ft1.5b_s1_sentence - editdist = -0.2202 (95% CI [-0.2409, -0.1991]), t=-18.414, p=0.0001, d=-8.23 -> significant
+   detection_f1: ft1.5b_s1_sentence - editdist = -0.0009 (95% CI [-0.0209, +0.0139]), t=-0.094, p=0.9296, d=-0.04 -> not significant
+   sentence_accuracy: ft1.5b_s1_sentence - editdist = -0.1573 (95% CI [-0.1833, -0.1393]), t=-12.294, p=0.0003, d=-5.50 -> significant
+
+=== H1 ft1.5b_s1_sentence vs full (rules) ===
+   word_accuracy: ft1.5b_s1_sentence - full = -0.0315 (95% CI [-0.0331, -0.0301]), t=-35.603, p=0.0000, d=-15.92 -> significant
+   correction_accuracy: ft1.5b_s1_sentence - full = -0.1638 (95% CI [-0.1878, -0.1399]), t=-11.665, p=0.0003, d=-5.22 -> significant
+   correction_precision: ft1.5b_s1_sentence - full = -0.3710 (95% CI [-0.3874, -0.3542]), t=-39.224, p=0.0000, d=-17.54 -> significant
+   correction_f1: ft1.5b_s1_sentence - full = -0.2610 (95% CI [-0.2787, -0.2433]), t=-26.129, p=0.0000, d=-11.69 -> significant
+   detection_f1: ft1.5b_s1_sentence - full = -0.0472 (95% CI [-0.0647, -0.0297]), t=-4.586, p=0.0101, d=-2.05 -> significant
+   sentence_accuracy: ft1.5b_s1_sentence - full = -0.1973 (95% CI [-0.2193, -0.1813]), t=-17.427, p=0.0001, d=-7.79 -> significant
+
+=== H1 hyb+ft1.5b_s1 vs full (rules + lexicon-gated LLM) ===
+   word_accuracy: hyb+ft1.5b_s1 - full = +0.0005 (95% CI [-0.0014, +0.0020]), t=0.491, p=0.6492, d=0.22 -> not significant
+   correction_accuracy: hyb+ft1.5b_s1 - full = +0.1257 (95% CI [+0.1115, +0.1358]), t=17.418, p=0.0001, d=7.79 -> significant
+   correction_precision: hyb+ft1.5b_s1 - full = -0.0843 (95% CI [-0.0918, -0.0756]), t=-18.145, p=0.0001, d=-8.11 -> significant
+   correction_f1: hyb+ft1.5b_s1 - full = +0.0277 (95% CI [+0.0141, +0.0392]), t=4.049, p=0.0155, d=1.81 -> significant
+   detection_f1: hyb+ft1.5b_s1 - full = +0.0606 (95% CI [+0.0436, +0.0714]), t=7.223, p=0.0019, d=3.23 -> significant
+   sentence_accuracy: hyb+ft1.5b_s1 - full = -0.0020 (95% CI [-0.0207, +0.0160]), t=-0.191, p=0.8578, d=-0.09 -> not significant
+
+=== H1 hyb+ft1.5b_s1 vs editdist ===
+   word_accuracy: hyb+ft1.5b_s1 - editdist = +0.0058 (95% CI [+0.0031, +0.0078]), t=4.165, p=0.0141, d=1.86 -> significant
+   correction_accuracy: hyb+ft1.5b_s1 - editdist = +0.1679 (95% CI [+0.1527, +0.1819]), t=19.291, p=0.0000, d=8.63 -> significant
+   correction_precision: hyb+ft1.5b_s1 - editdist = -0.0468 (95% CI [-0.0615, -0.0337]), t=-5.977, p=0.0039, d=-2.67 -> significant
+   correction_f1: hyb+ft1.5b_s1 - editdist = +0.0685 (95% CI [+0.0519, +0.0790]), t=8.292, p=0.0012, d=3.71 -> significant
+   detection_f1: hyb+ft1.5b_s1 - editdist = +0.1068 (95% CI [+0.0871, +0.1207]), t=10.769, p=0.0004, d=4.82 -> significant
+   sentence_accuracy: hyb+ft1.5b_s1 - editdist = +0.0380 (95% CI [+0.0180, +0.0560]), t=3.525, p=0.0243, d=1.58 -> significant
+
+=== H1 ft1.5b_s2_sentence vs none (does it help at all?) ===
+   word_accuracy: ft1.5b_s2_sentence - none = +0.0025 (95% CI [-0.0004, +0.0056]), t=1.492, p=0.2099, d=0.67 -> not significant
+   correction_accuracy: ft1.5b_s2_sentence - none = +0.4452 (95% CI [+0.4293, +0.4640]), t=42.019, p=0.0000, d=18.79 -> significant
+   correction_precision: ft1.5b_s2_sentence - none = +0.4012 (95% CI [+0.3809, +0.4220]), t=33.107, p=0.0000, d=14.81 -> significant
+   correction_f1: ft1.5b_s2_sentence - none = +0.4219 (95% CI [+0.4038, +0.4418]), t=38.767, p=0.0000, d=17.34 -> significant
+   detection_f1: ft1.5b_s2_sentence - none = +0.6614 (95% CI [+0.6496, +0.6721]), t=99.635, p=0.0000, d=44.56 -> significant
+   sentence_accuracy: ft1.5b_s2_sentence - none = +0.0000 (95% CI [-0.0167, +0.0227]), t=0.000, p=1.0000, d=0.00 -> not significant
+
+=== H1 ft1.5b_s2_sentence vs editdist ===
+   word_accuracy: ft1.5b_s2_sentence - editdist = -0.0252 (95% CI [-0.0257, -0.0243]), t=-55.651, p=0.0000, d=-24.89 -> significant
+   correction_accuracy: ft1.5b_s2_sentence - editdist = -0.1292 (95% CI [-0.1569, -0.1053]), t=-8.734, p=0.0009, d=-3.91 -> significant
+   correction_precision: ft1.5b_s2_sentence - editdist = -0.3278 (95% CI [-0.3418, -0.3094]), t=-33.901, p=0.0000, d=-15.16 -> significant
+   correction_f1: ft1.5b_s2_sentence - editdist = -0.2202 (95% CI [-0.2389, -0.2037]), t=-21.552, p=0.0000, d=-9.64 -> significant
+   detection_f1: ft1.5b_s2_sentence - editdist = -0.0020 (95% CI [-0.0175, +0.0131]), t=-0.225, p=0.8331, d=-0.10 -> not significant
+   sentence_accuracy: ft1.5b_s2_sentence - editdist = -0.1540 (95% CI [-0.1660, -0.1427]), t=-22.985, p=0.0000, d=-10.28 -> significant
+
+=== H1 ft1.5b_s2_sentence vs full (rules) ===
+   word_accuracy: ft1.5b_s2_sentence - full = -0.0305 (95% CI [-0.0317, -0.0295]), t=-47.946, p=0.0000, d=-21.44 -> significant
+   correction_accuracy: ft1.5b_s2_sentence - full = -0.1714 (95% CI [-0.1966, -0.1522]), t=-13.179, p=0.0002, d=-5.89 -> significant
+   correction_precision: ft1.5b_s2_sentence - full = -0.3653 (95% CI [-0.3794, -0.3498]), t=-41.554, p=0.0000, d=-18.58 -> significant
+   correction_f1: ft1.5b_s2_sentence - full = -0.2610 (95% CI [-0.2743, -0.2500]), t=-35.471, p=0.0000, d=-15.86 -> significant
+   detection_f1: ft1.5b_s2_sentence - full = -0.0483 (95% CI [-0.0629, -0.0352]), t=-6.175, p=0.0035, d=-2.76 -> significant
+   sentence_accuracy: ft1.5b_s2_sentence - full = -0.1940 (95% CI [-0.2013, -0.1860]), t=-42.906, p=0.0000, d=-19.19 -> significant
+
+=== H1 hyb+ft1.5b_s2 vs full (rules + lexicon-gated LLM) ===
+   word_accuracy: hyb+ft1.5b_s2 - full = +0.0012 (95% CI [+0.0003, +0.0021]), t=2.398, p=0.0746, d=1.07 -> not significant
+   correction_accuracy: hyb+ft1.5b_s2 - full = +0.1221 (95% CI [+0.1085, +0.1321]), t=17.439, p=0.0001, d=7.80 -> significant
+   correction_precision: hyb+ft1.5b_s2 - full = -0.0737 (95% CI [-0.0828, -0.0636]), t=-13.357, p=0.0002, d=-5.97 -> significant
+   correction_f1: hyb+ft1.5b_s2 - full = +0.0320 (95% CI [+0.0238, +0.0372]), t=7.919, p=0.0014, d=3.54 -> significant
+   detection_f1: hyb+ft1.5b_s2 - full = +0.0609 (95% CI [+0.0519, +0.0672]), t=13.841, p=0.0002, d=6.19 -> significant
+   sentence_accuracy: hyb+ft1.5b_s2 - full = +0.0000 (95% CI [-0.0153, +0.0207]), t=0.000, p=1.0000, d=0.00 -> not significant
+
+=== H1 hyb+ft1.5b_s2 vs editdist ===
+   word_accuracy: hyb+ft1.5b_s2 - editdist = +0.0066 (95% CI [+0.0049, +0.0081]), t=6.833, p=0.0024, d=3.06 -> significant
+   correction_accuracy: hyb+ft1.5b_s2 - editdist = +0.1643 (95% CI [+0.1484, +0.1790]), t=19.335, p=0.0000, d=8.65 -> significant
+   correction_precision: hyb+ft1.5b_s2 - editdist = -0.0362 (95% CI [-0.0475, -0.0235]), t=-5.138, p=0.0068, d=-2.30 -> significant
+   correction_f1: hyb+ft1.5b_s2 - editdist = +0.0728 (95% CI [+0.0603, +0.0814]), t=11.562, p=0.0003, d=5.17 -> significant
+   detection_f1: hyb+ft1.5b_s2 - editdist = +0.1072 (95% CI [+0.0950, +0.1198]), t=15.012, p=0.0001, d=6.71 -> significant
+   sentence_accuracy: hyb+ft1.5b_s2 - editdist = +0.0400 (95% CI [+0.0220, +0.0587]), t=3.739, p=0.0201, d=1.67 -> significant
+
+=== H2 ft1.5b_s1: sentence vs isolated word ===
+   word_accuracy: ft1.5b_s1_sentence - ft1.5b_s1_word = +0.0275 (95% CI [+0.0236, +0.0309]), t=13.183, p=0.0002, d=5.90 -> significant
+   correction_accuracy: ft1.5b_s1_sentence - ft1.5b_s1_word = -0.0652 (95% CI [-0.0851, -0.0491]), t=-6.450, p=0.0030, d=-2.88 -> significant
+   correction_precision: ft1.5b_s1_sentence - ft1.5b_s1_word = +0.0946 (95% CI [+0.0833, +0.1042]), t=15.833, p=0.0001, d=7.08 -> significant
+   correction_f1: ft1.5b_s1_sentence - ft1.5b_s1_word = +0.0416 (95% CI [+0.0308, +0.0524]), t=6.802, p=0.0024, d=3.04 -> significant
+   detection_f1: ft1.5b_s1_sentence - ft1.5b_s1_word = +0.0408 (95% CI [+0.0255, +0.0520]), t=5.172, p=0.0066, d=2.31 -> significant
+   sentence_accuracy: ft1.5b_s1_sentence - ft1.5b_s1_word = +0.1060 (95% CI [+0.0947, +0.1173]), t=16.443, p=0.0001, d=7.35 -> significant
+
+=== H2 ft1.5b_s2: sentence vs isolated word ===
+   word_accuracy: ft1.5b_s2_sentence - ft1.5b_s2_word = +0.0273 (95% CI [+0.0250, +0.0309]), t=14.784, p=0.0001, d=6.61 -> significant
+   correction_accuracy: ft1.5b_s2_sentence - ft1.5b_s2_word = -0.0668 (95% CI [-0.0860, -0.0476]), t=-5.780, p=0.0045, d=-2.58 -> significant
+   correction_precision: ft1.5b_s2_sentence - ft1.5b_s2_word = +0.0996 (95% CI [+0.0877, +0.1121]), t=14.145, p=0.0001, d=6.33 -> significant
+   correction_f1: ft1.5b_s2_sentence - ft1.5b_s2_word = +0.0427 (95% CI [+0.0319, +0.0532]), t=6.693, p=0.0026, d=2.99 -> significant
+   detection_f1: ft1.5b_s2_sentence - ft1.5b_s2_word = +0.0358 (95% CI [+0.0242, +0.0495]), t=5.033, p=0.0073, d=2.25 -> significant
+   sentence_accuracy: ft1.5b_s2_sentence - ft1.5b_s2_word = +0.0993 (95% CI [+0.0867, +0.1113]), t=13.834, p=0.0002, d=6.19 -> significant
+
+=== SCALE ft1.5b_s2_sentence vs ft1.5b_s1_sentence (model size) ===
+   word_accuracy: ft1.5b_s2_sentence - ft1.5b_s1_sentence = +0.0010 (95% CI [+0.0001, +0.0021]), t=1.677, p=0.1688, d=0.75 -> not significant
+   correction_accuracy: ft1.5b_s2_sentence - ft1.5b_s1_sentence = -0.0076 (95% CI [-0.0194, +0.0088]), t=-0.892, p=0.4229, d=-0.40 -> not significant
+   correction_precision: ft1.5b_s2_sentence - ft1.5b_s1_sentence = +0.0056 (95% CI [-0.0032, +0.0150]), t=1.050, p=0.3530, d=0.47 -> not significant
+   correction_f1: ft1.5b_s2_sentence - ft1.5b_s1_sentence = -0.0000 (95% CI [-0.0072, +0.0121]), t=-0.003, p=0.9975, d=-0.00 -> not significant
+   detection_f1: ft1.5b_s2_sentence - ft1.5b_s1_sentence = -0.0011 (95% CI [-0.0097, +0.0070]), t=-0.223, p=0.8347, d=-0.10 -> not significant
+   sentence_accuracy: ft1.5b_s2_sentence - ft1.5b_s1_sentence = +0.0033 (95% CI [-0.0087, +0.0187]), t=0.408, p=0.7040, d=0.18 -> not significant
