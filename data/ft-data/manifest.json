@@ -1,0 +1,8 @@
+{
+  "seed": 13,
+  "stride": 40,
+  "train_sentences": 14000,
+  "train_examples": 55997,
+  "dev_examples": 1200,
+  "test_sentences": 1500
+}
